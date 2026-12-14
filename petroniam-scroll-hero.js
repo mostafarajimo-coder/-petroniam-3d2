@@ -170,95 +170,112 @@ if (section && canvas) {
   const dust=new THREE.Points(dustGeo,new THREE.PointsMaterial({color:0xd8c18b,size:.055,transparent:true,opacity:.42}));
   scene.add(dust);
 
-  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-  let targetProgress=0, progress=0, pointerX=0, pointerY=0;
-  function onScroll(){
-    const rect=section.getBoundingClientRect();
-    const travel=section.offsetHeight-window.innerHeight;
-    targetProgress=clamp(-rect.top/Math.max(1,travel),0,1);
-  }
-  window.addEventListener("scroll",onScroll,{passive:true});
-  window.addEventListener("resize",resize);
-  window.addEventListener("pointermove",(e)=>{
-    pointerX=(e.clientX/window.innerWidth-.5)*.7;
-    pointerY=(e.clientY/window.innerHeight-.5)*.35;
-  },{passive:true});
+  // =========================================================
+  // PETRONIAM | CINEMATIC SCROLL CAMERA
+  // Scroll-controlled refinery journey
+  // =========================================================
 
-  function resize(){
-    const w=canvas.clientWidth||window.innerWidth, h=canvas.clientHeight||window.innerHeight;
-    camera.aspect=w/h; camera.updateProjectionMatrix();
-    renderer.setSize(w,h,false);
-  }
-  resize(); onScroll();
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
-  const path=[
-    {p:new THREE.Vector3(22,13,28), look:new THREE.Vector3(0,5,-4)},
-    {p:new THREE.Vector3(17,10,18), look:new THREE.Vector3(1,5,-3)},
-    {p:new THREE.Vector3(8,8,10), look:new THREE.Vector3(0,5,-5)},
-    {p:new THREE.Vector3(-4,7,3), look:new THREE.Vector3(-1,5,-7)},
-    {p:new THREE.Vector3(-13,9,-5), look:new THREE.Vector3(0,6,-10)}
-  ];
-  function sample(arr,t){
-    const scaled=t*(arr.length-1), i=Math.min(arr.length-2,Math.floor(scaled)), f=scaled-i;
-    return arr[i].clone().lerp(arr[i+1],f);
-  }
-
-  let raf=0;
-  function animate(){
-    raf=requestAnimationFrame(animate);
-    progress+=(targetProgress-progress)*.055;
-    const camPos=sample(path.map(v=>v.p),progress);
-    const lookAt=sample(path.map(v=>v.look),progress);
-    camera.position.copy(camPos);
-    camera.position.x+=pointerX*1.15;
-    camera.position.y+=pointerY*.75;
-    camera.lookAt(lookAt);
-    // Subtle mechanical motion
-    wheel.rotation.z=progress*0.45;
-    dust.rotation.y=progress*.08;
-    renderer.render(scene,camera);
-  }
- 
-  // STRAIGHT CINEMATIC CAMERA MOVEMENT
-  // حرکت مستقیم دوربین در محور عمق صحنه
-
-  const startZ = 28;
-  const endZ = -16;
-
-  const startX = 7;
-  const cameraHeight = 8;
-
+  let targetProgress = 0;
+  let progress = 0;
+  let pointerX = 0;
+  let pointerY = 0;
   let raf = 0;
 
-  function animate() {
+  // Scroll progress
+  function onScroll() {
+    const rect = section.getBoundingClientRect();
+    const travel = section.offsetHeight - window.innerHeight;
 
+    targetProgress = clamp(
+      -rect.top / Math.max(1, travel),
+      0,
+      1
+    );
+  }
+
+  // Camera path: aerial view to inside the refinery
+  const path = [
+    {
+      p: new THREE.Vector3(4, 25, 39),
+      look: new THREE.Vector3(0, 5, -8)
+    },
+    {
+      p: new THREE.Vector3(5, 17, 25),
+      look: new THREE.Vector3(2, 5, -7)
+    },
+    {
+      p: new THREE.Vector3(4, 10, 12),
+      look: new THREE.Vector3(4, 5, -5)
+    },
+    {
+      p: new THREE.Vector3(-3, 8, 3),
+      look: new THREE.Vector3(-2, 3, 8)
+    },
+    {
+      p: new THREE.Vector3(0, 17, -23),
+      look: new THREE.Vector3(0, 7, -10)
+    }
+  ];
+
+  function smoothStep(t) {
+    return t * t * (3 - 2 * t);
+  }
+
+  function samplePath(points, t) {
+    const scaled = t * (points.length - 1);
+    const index = Math.min(
+      points.length - 2,
+      Math.floor(scaled)
+    );
+
+    const localT = smoothStep(scaled - index);
+
+    return points[index].clone().lerp(
+      points[index + 1],
+      localT
+    );
+  }
+
+  // Mouse movement: very subtle camera response
+  window.addEventListener("pointermove", (event) => {
+    pointerX = (event.clientX / window.innerWidth - 0.5) * 0.12;
+    pointerY = (event.clientY / window.innerHeight - 0.5) * 0.06;
+  }, { passive: true });
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", resize);
+
+  resize();
+  onScroll();
+
+  // Cinematic animation
+  function animate() {
     raf = requestAnimationFrame(animate);
 
-    // Smooth scroll progress
-    progress += (targetProgress - progress) * 0.075;
+    progress += (targetProgress - progress) * 0.055;
 
-    // Smooth cinematic easing
-    const t = progress * progress * (3 - 2 * progress);
-
-    // Camera moves forward only
-    camera.position.set(
-      startX,
-      cameraHeight,
-      startZ + (endZ - startZ) * t
+    const camPos = samplePath(
+      path.map(point => point.p),
+      progress
     );
 
-    // Fixed viewing direction: forward and slightly downward
-    camera.lookAt(
-      startX,
-      cameraHeight - 3,
-      camera.position.z - 25
+    const lookAt = samplePath(
+      path.map(point => point.look),
+      progress
     );
 
-    // Remove unwanted orbital and mouse movement
-    wheel.rotation.z = 0;
+    camera.position.copy(camPos);
 
-    // Subtle atmospheric movement
-    dust.rotation.y = 0.002;
+    camera.position.x += pointerX;
+    camera.position.y += pointerY;
+
+    camera.lookAt(lookAt);
+
+    // Atmospheric movement
+    wheel.rotation.z = progress * 0.18;
+    dust.rotation.y = progress * 0.025;
 
     renderer.render(scene, camera);
   }
