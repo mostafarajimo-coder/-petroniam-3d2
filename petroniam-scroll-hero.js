@@ -983,6 +983,393 @@ if (section && canvas) {
 
   }
 
+// ---------------------------------------------------------
+// 14.5. PROCESS EQUIPMENT DETAILS
+// Heat Exchangers, Pressure Vessels, Platforms and Fittings
+// ---------------------------------------------------------
+
+// Curved industrial pipe
+function curvedPipe(points, radius = 0.12, material = steel, parent = world) {
+
+  const curve = new THREE.CatmullRomCurve3(
+    points.map(p => new THREE.Vector3(...p))
+  );
+
+  const geometry = new THREE.TubeGeometry(
+    curve,
+    24,
+    radius,
+    10,
+    false
+  );
+
+  const mesh = new THREE.Mesh(geometry, material);
+
+  mesh.castShadow = true;
+  mesh.receiveShadow = true;
+
+  parent.add(mesh);
+
+  return mesh;
+}
+
+// ---------------------------------------------------------
+// Horizontal pressure vessel
+// ---------------------------------------------------------
+
+function pressureVessel(x, z, length = 6, radius = 1.15) {
+
+  const group = new THREE.Group();
+
+  group.position.set(x, 0, z);
+  world.add(group);
+
+  // Vessel shell
+  const shell = cylinder(
+    0, 1.8, 0,
+    radius, radius,
+    length,
+    steelLight,
+    40,
+    group
+  );
+
+  shell.rotation.z = Math.PI / 2;
+
+  // End covers
+  const headA = new THREE.Mesh(
+    new THREE.SphereGeometry(radius, 32, 20, 0, Math.PI * 2, 0, Math.PI),
+    steel
+  );
+
+  headA.rotation.z = Math.PI / 2;
+  headA.position.set(-length / 2, 1.8, 0);
+  group.add(headA);
+
+  const headB = headA.clone();
+  headB.position.x = length / 2;
+  headB.rotation.z = -Math.PI / 2;
+  group.add(headB);
+
+  // Support saddles
+  for (const px of [-length * 0.3, length * 0.3]) {
+
+    box(
+      px, 0.65, 0,
+      0.75, 1.3, 1.8,
+      steelDark,
+      group
+    );
+
+  }
+
+  // Top nozzles
+  for (const px of [-1.6, 1.6]) {
+
+    cylinder(
+      px, 2.75, 0,
+      0.22, 0.22, 0.65,
+      gold,
+      20,
+      group
+    );
+
+  }
+
+  // Inspection manway
+  cylinder(
+    0, 2.95, 0,
+    0.42, 0.42, 0.18,
+    steelDark,
+    24,
+    group
+  );
+
+  // Pressure gauge
+  cylinder(
+    0, 3.25, 0.48,
+    0.22, 0.22, 0.12,
+    gold,
+    20,
+    group
+  );
+
+  // Small connection pipes
+  pipe(
+    [0, 2.2, 0],
+    [0, 2.85, 0],
+    0.1,
+    gold,
+    group
+  );
+
+  return group;
+}
+
+// ---------------------------------------------------------
+// Shell and tube heat exchanger
+// ---------------------------------------------------------
+
+function heatExchanger(x, z, length = 5) {
+
+  const group = new THREE.Group();
+
+  group.position.set(x, 0, z);
+  world.add(group);
+
+  // Main horizontal shell
+  const shell = cylinder(
+    0, 1.7, 0,
+    0.8, 0.8,
+    length,
+    steelLight,
+    40,
+    group
+  );
+
+  shell.rotation.z = Math.PI / 2;
+
+  // End flanges
+  for (const px of [-length / 2, length / 2]) {
+
+    const flange = cylinder(
+      px, 1.7, 0,
+      0.95, 0.95, 0.16,
+      gold,
+      40,
+      group
+    );
+
+    flange.rotation.z = Math.PI / 2;
+
+  }
+
+  // Saddle supports
+  for (const px of [-length * 0.3, length * 0.3]) {
+
+    box(
+      px, 0.65, 0,
+      0.6, 1.3, 1.5,
+      steelDark,
+      group
+    );
+
+  }
+
+  // Top process nozzles
+  for (const px of [-1.4, 1.4]) {
+
+    cylinder(
+      px, 2.65, 0,
+      0.18, 0.18, 0.65,
+      gold,
+      20,
+      group
+    );
+
+  }
+
+  // Lower drain connections
+  for (const px of [-1.5, 1.5]) {
+
+    pipe(
+      [px, 1.2, 0],
+      [px, 0.5, 0],
+      0.1,
+      steel,
+      group
+    );
+
+  }
+
+  return group;
+}
+
+// ---------------------------------------------------------
+// Industrial access platform
+// ---------------------------------------------------------
+
+function accessPlatform(x, z, width = 6, depth = 4, height = 4) {
+
+  const group = new THREE.Group();
+
+  group.position.set(x, 0, z);
+  world.add(group);
+
+  // Main deck
+  box(
+    0, height, 0,
+    width, 0.18, depth,
+    steelDark,
+    group
+  );
+
+  // Main support columns
+  for (const px of [-width / 2, width / 2]) {
+    for (const pz of [-depth / 2, depth / 2]) {
+
+      pipe(
+        [px, 0.1, pz],
+        [px, height, pz],
+        0.14,
+        steel,
+        group
+      );
+
+    }
+  }
+
+  // Safety handrails
+  for (const side of [-1, 1]) {
+
+    for (const y of [height + 0.55, height + 1.05]) {
+
+      pipe(
+        [-width / 2, y, side * depth / 2],
+        [width / 2, y, side * depth / 2],
+        0.045,
+        gold,
+        group
+      );
+
+    }
+
+  }
+
+  // Staircase
+  const stairLength = 3.5;
+
+  for (let i = 0; i < 9; i++) {
+
+    const step = box(
+      width / 2 + i * 0.22,
+      height - i * 0.38,
+      depth / 2 + i * 0.35,
+      0.45, 0.12, 0.7,
+      steel,
+      group
+    );
+
+  }
+
+  return group;
+}
+
+// ---------------------------------------------------------
+// Pipe elbows and flanged connections
+// ---------------------------------------------------------
+
+function flangedConnection(x, y, z, radius = 0.3) {
+
+  const flange = cylinder(
+    x, y, z,
+    radius, radius, 0.13,
+    gold,
+    32
+  );
+
+  flange.rotation.z = Math.PI / 2;
+
+  for (let i = 0; i < 8; i++) {
+
+    const a = i * Math.PI / 4;
+
+    const bolt = cylinder(
+      x,
+      y + Math.cos(a) * radius * 0.78,
+      z + Math.sin(a) * radius * 0.78,
+      0.045, 0.045, 0.2,
+      steelDark,
+      8
+    );
+
+    bolt.rotation.z = Math.PI / 2;
+
+  }
+
+  return flange;
+}
+
+// ---------------------------------------------------------
+// Pressure gauges and local instruments
+// ---------------------------------------------------------
+
+function pressureGauge(x, y, z) {
+
+  const body = cylinder(
+    x, y, z,
+    0.22, 0.22, 0.12,
+    steelDark,
+    24
+  );
+
+  const face = new THREE.Mesh(
+    new THREE.CircleGeometry(0.17, 24),
+    warmLamp
+  );
+
+  face.position.set(x, y, z + 0.075);
+
+  world.add(face);
+
+  pipe(
+    [x, y - 0.25, z],
+    [x, y - 0.55, z],
+    0.045,
+    gold
+  );
+
+}
+
+// ---------------------------------------------------------
+// Place new process equipment
+// ---------------------------------------------------------
+
+// Heat exchanger section
+heatExchanger(-27, -5, 6);
+heatExchanger(-27, 3, 5);
+heatExchanger(-18, 5, 6);
+
+// Horizontal pressure vessels
+pressureVessel(-30, -15, 7, 1.1);
+pressureVessel(-22, -24, 6, 0.95);
+
+// Access platforms
+accessPlatform(-16, -5, 5, 3.5, 3.5);
+accessPlatform(20, -25, 5, 3.5, 4);
+
+// Instrumentation
+pressureGauge(-27, 3, -4);
+pressureGauge(-18, 3, 6);
+pressureGauge(17, 3, 12);
+
+// Flanged connections
+flangedConnection(-27, 2.8, -5, 0.32);
+flangedConnection(-18, 2.8, 5, 0.32);
+
+// Curved process piping
+curvedPipe(
+  [
+    [-27, 2.5, -5],
+    [-25, 2.5, -5],
+    [-24, 3.2, -5],
+    [-24, 4.2, -5]
+  ],
+  0.13,
+  gold
+);
+
+curvedPipe(
+  [
+    [-18, 2.5, 5],
+    [-16, 2.5, 5],
+    [-15, 3.2, 5],
+    [-15, 4.5, 5]
+  ],
+  0.12,
+  steel
+);
+
   // -------------------------------------------------------
   // 15. ATMOSPHERIC PARTICLES
   // -------------------------------------------------------
