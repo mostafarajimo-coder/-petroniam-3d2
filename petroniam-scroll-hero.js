@@ -218,12 +218,50 @@ if (section && canvas) {
     dust.rotation.y=progress*.08;
     renderer.render(scene,camera);
   }
+ 
+  // STRAIGHT CINEMATIC CAMERA MOVEMENT
+  // حرکت مستقیم دوربین در محور عمق صحنه
+
+  const startZ = 28;
+  const endZ = -16;
+
+  const startX = 7;
+  const cameraHeight = 8;
+
+  let raf = 0;
+
+  function animate() {
+
+    raf = requestAnimationFrame(animate);
+
+    // Smooth scroll progress
+    progress += (targetProgress - progress) * 0.075;
+
+    // Smooth cinematic easing
+    const t = progress * progress * (3 - 2 * progress);
+
+    // Camera moves forward only
+    camera.position.set(
+      startX,
+      cameraHeight,
+      startZ + (endZ - startZ) * t
+    );
+
+    // Fixed viewing direction: forward and slightly downward
+    camera.lookAt(
+      startX,
+      cameraHeight - 3,
+      camera.position.z - 25
+    );
+
+    // Remove unwanted orbital and mouse movement
+    wheel.rotation.z = 0;
+
+    // Subtle atmospheric movement
+    dust.rotation.y = 0.002;
+
+    renderer.render(scene, camera);
+  }
+
   animate();
 
-  // Pause rendering when the hero is far outside the viewport.
-  const observer=new IntersectionObserver(entries=>{
-    if(entries[0].isIntersecting){ if(!raf) animate(); }
-    else if(raf){ cancelAnimationFrame(raf); raf=0; }
-  },{rootMargin:"100px"});
-  observer.observe(section);
-}
