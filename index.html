@@ -16,6 +16,7 @@
 
     <link rel="icon" type="image/png" href="./logo.png">
     <link rel="stylesheet" href="./style.css?v=25">
+    <link rel="stylesheet" href="./petroniam-scroll-hero.css">
 </head>
 
 <body>
@@ -364,102 +365,51 @@
 
 <main>
 
-    <!-- HERO SECTION -->
-    <section class="hero-section" aria-label="معرفی پترونیام">
+<!-- PETRONIAM | SCROLL CONTROLLED 3D HERO -->
+<section class="pn3d-hero" id="pn3d-hero" aria-label="معرفی سه‌بعدی پترونیام">
 
-        <div class="hero-slider">
+    <div class="pn3d-stage">
 
-            <div class="hero-slide active">
-                <img src="./refinery.jpg"
-                     alt="تأسیسات پالایشگاهی"
-                     fetchpriority="high">
+        <canvas class="pn3d-canvas" id="pn3d-canvas"></canvas>
+
+        <div class="pn3d-vignette"></div>
+
+        <div class="pn3d-content">
+
+            <div class="pn3d-eyebrow">
+                PETRONIAM · INDUSTRIAL SUPPLY & PROCESS SOLUTIONS
             </div>
 
-            <div class="hero-slide">
-                <img src="./industria.jpg"
-                     alt="تجهیزات و فرایندهای صنعتی"
-                     loading="lazy">
-            </div>
+            <h1>
+                راهکارهای صنعتی،<br>
+                <span>با نگاهی رو به آینده</span>
+            </h1>
 
-            <div class="hero-slide">
-                <img src="./steel.jpg"
-                     alt="محصولات فولادی و صنعتی"
-                     loading="lazy">
-            </div>
+            <p>
+                تأمین تجهیزات، مواد اولیه و اقلام تخصصی برای صنایع نفت،
+                گاز، پتروشیمی و فرایند.
+            </p>
+
+            <a class="pn3d-cta" href="#contact">
+                درخواست مشاوره <span>←</span>
+            </a>
 
         </div>
 
-        <!-- لایه سه‌بعدی تعاملی تجهیزات صنعتی -->
-        <div class="hero-3d-stage" aria-hidden="true">
-            <canvas id="petroniam-hero-3d" class="hero-3d-canvas"></canvas>
-            <div class="hero-3d-fallback"></div>
+        <div class="pn3d-scroll-hint">
+            <span></span>
+            برای مشاهده مسیر، اسکرول کنید
         </div>
 
-        <div class="hero-overlay"></div>
-
-        <div class="hero-inner">
-
-            <div class="hero-content">
-
-                <span class="eyebrow">
-                    INDUSTRIAL SUPPLY &amp; PROCESS SOLUTIONS
-                </span>
-
-                <h1>
-                    شریک قابل اعتماد شما<br>
-                    در تأمین راهکارهای صنعتی
-                </h1>
-
-                <p class="hero-description">
-                    پترونیام با تمرکز بر تأمین تجهیزات، مواد اولیه و اقلام تخصصی صنعتی،
-                    در مسیر پاسخ‌گویی به نیازهای صنایع و پروژه‌های فرایندی فعالیت می‌کند.
-                </p>
-
-                <div class="hero-actions">
-                    <a href="#products" class="btn btn-primary">
-                        مشاهده حوزه‌های تأمین
-                    </a>
-
-                    <a href="#contact" class="btn btn-outline">
-                        ارتباط با کارشناسان
-                    </a>
-                </div>
-
-            </div>
-
-            <div class="hero-side-note">
-                <span class="hero-counter">01 / 03</span>
-                <span>YOUR INDUSTRIAL PARTNER</span>
-            </div>
-
+        <div class="pn3d-caption">
+            ENGINEERING · PROCUREMENT · INDUSTRIAL SOLUTIONS
         </div>
 
-        <div class="hero-controls">
+    </div>
 
-            <button type="button"
-                    class="hero-arrow hero-prev"
-                    aria-label="تصویر قبلی">‹</button>
+</section>
 
-            <div class="hero-dots">
-                <button class="hero-dot active" type="button" aria-label="تصویر اول"></button>
-                <button class="hero-dot" type="button" aria-label="تصویر دوم"></button>
-                <button class="hero-dot" type="button" aria-label="تصویر سوم"></button>
-            </div>
-
-            <button type="button"
-                    class="hero-arrow hero-next"
-                    aria-label="تصویر بعدی">›</button>
-
-        </div>
-
-        <div class="hero-bottom">
-            <span>تأمین تجهیزات</span>
-            <span>مواد اولیه</span>
-            <span>راهکارهای صنعتی</span>
-        </div>
-
-    </section>
-
+   
 
     <!-- ABOUT SECTION -->
     <section class="section about-section" id="about">
@@ -1372,6 +1322,6 @@ document.addEventListener("keydown", function (event) {
 
 
 <script type="module" src="./hero-3d.js"></script>
-
+<script type="module" src="./petroniam-scroll-hero.js"></script>
 </body>
 </html>
