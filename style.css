@@ -1832,3 +1832,62 @@ body {
 .site-footer {
     border-top: 1px solid rgba(23, 71, 53, .13);
 }
+
+/* =========================================================
+   PETRONIAM | LIGHT THEME - GLOBAL OVERRIDE
+========================================================= */
+
+html {
+    background: #F4F6F4 !important;
+    overflow-x: hidden;
+}
+
+body {
+    background: #F4F6F4 !important;
+    background-image: none !important;
+    color: #26352E !important;
+    overflow-x: hidden;
+}
+
+/* Global text */
+h1, h2, h3, h4, h5, h6 {
+    color: #174735;
+}
+
+p {
+    color: #526158;
+}
+
+/* Header */
+header,
+.site-header {
+    background: #FFFFFF !important;
+    color: #26352E !important;
+    border-bottom: 1px solid #E1E8E3;
+}
+
+/* General section backgrounds */
+section:not(.pn3d-hero) {
+    background-color: #F4F6F4;
+}
+
+/* Footer */
+footer,
+.site-footer {
+    background: #EDF1EE !important;
+    color: #26352E !important;
+}
+
+/* Links */
+a {
+    transition: color .25s ease;
+}
+
+/* Remove horizontal overflow */
+img, video, canvas {
+    max-width: 100%;
+}
+
+* {
+    box-sizing: border-box;
+}
