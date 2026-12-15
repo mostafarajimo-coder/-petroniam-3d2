@@ -1,28 +1,23 @@
 
 /* =========================================================
-   PETRONIAM | PREMIUM INDUSTRIAL PHOTO HERO
-   Version: 2.0
-   Real photography + scroll zoom + corporate typography
+   PETRONIAM | PREMIUM SCROLL HERO
+   Real industrial photography
+   Light industrial palette + cinematic scroll movement
+   Version: 3.0
 ========================================================= */
 
-/* Font */
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
-
-/* =========================================================
-   01. HERO STRUCTURE
-========================================================= */
-
+/* 01. HERO SECTION */
 .pn3d-hero {
     position: relative;
     height: 190vh;
-    min-height: 1100px;
+    min-height: 1050px;
     direction: rtl;
     isolation: isolate;
     background: #dce3de;
     color: #20352b;
-    font-family: "Vazirmatn", Tahoma, sans-serif;
 }
 
+/* 02. STICKY STAGE */
 .pn3d-stage {
     position: sticky;
     top: 0;
@@ -31,23 +26,22 @@
     min-height: 560px;
     overflow: hidden;
     isolation: isolate;
-    background: #dce3de;
+    background: #263b31;
 }
 
-/* =========================================================
-   02. INDUSTRIAL BACKGROUND IMAGE
-========================================================= */
-
+/* 03. BACKGROUND PHOTOGRAPH */
 .pn3d-stage::before {
     content: "";
     position: absolute;
     z-index: 0;
-    inset: -5%;
+    inset: -7%;
 
     background-image: url("./hero.jpg");
     background-size: cover;
     background-position: center center;
     background-repeat: no-repeat;
+
+    filter: brightness(.91) contrast(1.06) saturate(.88);
 
     transform:
         translate3d(
@@ -61,10 +55,7 @@
     will-change: transform;
 }
 
-/* =========================================================
-   03. NATURAL IMAGE COLOR TREATMENT
-========================================================= */
-
+/* 04. CINEMATIC OVERLAY */
 .pn3d-vignette {
     position: absolute;
     z-index: 1;
@@ -74,31 +65,28 @@
     background:
         linear-gradient(
             90deg,
-            rgba(12, 37, 28, 0.02) 0%,
-            rgba(12, 37, 28, 0.05) 42%,
-            rgba(224, 231, 225, 0.20) 70%,
-            rgba(224, 231, 225, 0.38) 100%
+            rgba(9, 25, 19, .04) 0%,
+            rgba(9, 25, 19, .12) 38%,
+            rgba(9, 25, 19, .42) 67%,
+            rgba(9, 25, 19, .72) 100%
         ),
         linear-gradient(
             0deg,
-            rgba(8, 29, 21, 0.38) 0%,
-            rgba(8, 29, 21, 0.05) 35%,
-            transparent 70%
+            rgba(8, 24, 18, .34) 0%,
+            transparent 35%,
+            rgba(8, 24, 18, .08) 100%
         );
 }
 
-/* =========================================================
-   04. HERO CONTENT
-========================================================= */
-
+/* 05. HERO CONTENT */
 .pn3d-content {
     position: absolute;
     z-index: 2;
 
     top: 50%;
     right: clamp(28px, 8vw, 130px);
-
     transform: translateY(-50%);
+
     width: min(590px, 46vw);
 
     pointer-events: none;
@@ -106,61 +94,54 @@
 }
 
 /* English eyebrow */
-
 .pn3d-eyebrow {
     margin: 0 0 22px;
 
-    color: #9a762f;
+    color: #e2bd65;
 
     font-family: Arial, sans-serif;
     font-size: 11px;
     font-weight: 700;
     line-height: 1.8;
-
     letter-spacing: 2px;
+
     direction: ltr;
     text-align: right;
 }
 
 /* Main heading */
-
 .pn3d-content h1 {
     margin: 0 0 22px;
 
-    color: #153d2d;
+    color: #f3f2e9;
 
     font-family: "Vazirmatn", Tahoma, sans-serif;
     font-size: clamp(36px, 4.7vw, 66px);
     font-weight: 800;
     line-height: 1.55;
-
     letter-spacing: -1.2px;
 
-    text-shadow: 0 2px 12px rgba(235, 239, 234, 0.22);
+    text-shadow: 0 3px 18px rgba(0, 0, 0, .24);
 }
 
 .pn3d-content h1 span {
-    color: #98752b;
+    color: #e2bd65;
 }
 
-/* Description */
-
+/* Supporting text */
 .pn3d-content p {
     max-width: 500px;
     margin: 0 0 30px;
 
-    color: #354b40;
+    color: rgba(247, 247, 239, .91);
 
     font-family: "Vazirmatn", Tahoma, sans-serif;
     font-size: clamp(14px, 1.3vw, 18px);
-    font-weight: 500;
+    font-weight: 400;
     line-height: 2.2;
 }
 
-/* =========================================================
-   05. CALL TO ACTION
-========================================================= */
-
+/* 06. CALL TO ACTION */
 .pn3d-cta {
     display: inline-flex;
     align-items: center;
@@ -169,14 +150,13 @@
 
     padding: 13px 25px;
 
-    border: 1px solid #174735;
+    border: 1px solid #d6ae48;
     border-radius: 3px;
 
-    color: #ffffff;
-    background: #174735;
+    color: #142c21;
+    background: #d6ae48;
 
     text-decoration: none;
-
     font-family: "Vazirmatn", Tahoma, sans-serif;
     font-size: 14px;
     font-weight: 700;
@@ -184,50 +164,45 @@
     pointer-events: auto;
 
     transition:
-        background 0.3s ease,
-        transform 0.3s ease,
-        box-shadow 0.3s ease;
+        background .25s ease,
+        color .25s ease,
+        transform .25s ease,
+        box-shadow .25s ease;
 }
 
 .pn3d-cta:hover {
-    background: #0c251c;
-    border-color: #0c251c;
+    color: #fff;
+    background: #174735;
+    border-color: #e2bd65;
 
-    transform: translateY(-3px);
-
-    box-shadow: 0 8px 22px rgba(12, 37, 28, 0.20);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, .2);
 }
 
 .pn3d-cta span {
-    color: #e8c66d;
+    color: inherit;
     font-size: 20px;
 }
 
-/* =========================================================
-   06. SCROLL INDICATOR
-========================================================= */
-
+/* 07. SCROLL INDICATOR */
 .pn3d-scroll-hint {
     position: absolute;
     z-index: 3;
 
     bottom: 32px;
     left: 50%;
-
     transform: translateX(-50%);
 
     display: flex;
     align-items: center;
     gap: 12px;
 
-    color: #ffffff;
-
+    color: #fff;
     font-family: "Vazirmatn", Tahoma, sans-serif;
     font-size: 12px;
-    font-weight: 500;
-
     white-space: nowrap;
-    text-shadow: 0 1px 5px rgba(0, 0, 0, 0.65);
+
+    text-shadow: 0 1px 5px rgba(0, 0, 0, .7);
 }
 
 .pn3d-scroll-hint span {
@@ -236,14 +211,14 @@
     width: 18px;
     height: 28px;
 
-    border: 1px solid rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(255, 255, 255, .9);
     border-radius: 12px;
 }
 
 .pn3d-scroll-hint span::after {
     content: "";
-
     position: absolute;
+
     top: 5px;
     left: 7px;
 
@@ -251,7 +226,7 @@
     height: 6px;
 
     border-radius: 2px;
-    background: #e8c66d;
+    background: #e2bd65;
 
     animation: pn3d-wheel 1.4s infinite;
 }
@@ -268,10 +243,7 @@
     }
 }
 
-/* =========================================================
-   07. TECHNICAL CAPTION
-========================================================= */
-
+/* 08. TECHNICAL CAPTION */
 .pn3d-caption {
     position: absolute;
     z-index: 3;
@@ -279,31 +251,26 @@
     bottom: 38px;
     right: clamp(24px, 8vw, 130px);
 
-    color: #ffffff;
+    color: rgba(255, 255, 255, .85);
 
-    font-family: Arial, sans-serif;
-    font-size: 10px;
+    font: 10px Arial, sans-serif;
     letter-spacing: 2px;
-
     direction: ltr;
-    text-shadow: 0 1px 5px rgba(0, 0, 0, 0.65);
+
+    text-shadow: 0 1px 5px rgba(0, 0, 0, .65);
 }
 
-/* Canvas is not used in photographic hero */
-
+/* 09. OLD CANVAS DISABLED */
 #pn3d-canvas {
     display: none !important;
 }
 
-/* =========================================================
-   08. TABLET AND MOBILE
-========================================================= */
-
+/* 10. TABLET AND MOBILE */
 @media (max-width: 700px) {
 
     .pn3d-hero {
         height: 170vh;
-        min-height: 950px;
+        min-height: 900px;
     }
 
     .pn3d-stage {
@@ -311,6 +278,7 @@
     }
 
     .pn3d-stage::before {
+        inset: -4%;
         background-position: 54% center;
     }
 
@@ -318,9 +286,14 @@
         background:
             linear-gradient(
                 0deg,
-                rgba(15, 42, 30, 0.56) 0%,
-                rgba(15, 42, 30, 0.20) 42%,
-                rgba(15, 42, 30, 0.02) 100%
+                rgba(9, 25, 19, .82) 0%,
+                rgba(9, 25, 19, .58) 45%,
+                rgba(9, 25, 19, .12) 100%
+            ),
+            linear-gradient(
+                90deg,
+                rgba(9, 25, 19, .08),
+                rgba(9, 25, 19, .18)
             );
     }
 
@@ -328,32 +301,33 @@
         top: auto;
         right: 24px;
         left: 24px;
-        bottom: 17%;
+        bottom: 16%;
 
         width: auto;
         transform: none;
     }
 
-    .pn3d-content h1 {
-        color: #ffffff;
-        font-size: clamp(32px, 8.5vw, 46px);
-        line-height: 1.55;
-        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    .pn3d-eyebrow {
+        margin-bottom: 14px;
+        font-size: 9px;
+        letter-spacing: 1.3px;
     }
 
-    .pn3d-content h1 span {
-        color: #e8c66d;
+    .pn3d-content h1 {
+        margin-bottom: 16px;
+        font-size: clamp(31px, 8.5vw, 44px);
+        line-height: 1.55;
     }
 
     .pn3d-content p {
-        color: #f0f3ef;
+        margin-bottom: 22px;
         font-size: 14px;
         line-height: 2;
     }
 
-    .pn3d-eyebrow {
-        font-size: 9px;
-        letter-spacing: 1.3px;
+    .pn3d-cta {
+        padding: 12px 19px;
+        font-size: 13px;
     }
 
     .pn3d-caption {
@@ -362,18 +336,10 @@
 
     .pn3d-scroll-hint {
         bottom: 20px;
-        color: #ffffff;
-    }
-
-    .pn3d-scroll-hint span {
-        border-color: #ffffff;
     }
 }
 
-/* =========================================================
-   09. ACCESSIBILITY
-========================================================= */
-
+/* 11. REDUCED MOTION */
 @media (prefers-reduced-motion: reduce) {
 
     .pn3d-scroll-hint span::after {
