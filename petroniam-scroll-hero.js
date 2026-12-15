@@ -1,18 +1,15 @@
 
 /* =========================================================
    PETRONIAM | PREMIUM SCROLL HERO
-   Image-based cinematic hero animation
-   Version: 2.0
+   Image-based cinematic scroll animation
+   Version: 3.0
    No Three.js required
 ========================================================= */
 
 (() => {
     "use strict";
 
-    // -----------------------------------------------------
     // 01. ELEMENTS
-    // -----------------------------------------------------
-
     const section = document.querySelector("#pn3d-hero");
     const stage = section?.querySelector(".pn3d-stage");
 
@@ -21,21 +18,18 @@
         return;
     }
 
-    // -----------------------------------------------------
-    // 02. SETTINGS
-    // -----------------------------------------------------
-
+    // 02. ANIMATION SETTINGS
     const settings = {
-        startScale: 1.03,
-        endScale: 1.13,
+        startScale: 1.04,
+        endScale: 1.19,
 
-        horizontalMovement: 18,
-        verticalMovement: 10,
+        horizontalMovement: 14,
+        verticalMovement: 8,
 
-        mouseMovementX: 5,
+        mouseMovementX: 4,
         mouseMovementY: 3,
 
-        smoothing: 0.045
+        smoothing: 0.075
     };
 
     const prefersReducedMotion = window.matchMedia(
@@ -46,10 +40,7 @@
         "(max-width: 700px)"
     );
 
-    // -----------------------------------------------------
     // 03. STATE
-    // -----------------------------------------------------
-
     let targetProgress = 0;
     let currentProgress = 0;
 
@@ -62,45 +53,39 @@
     let animationFrame = null;
     let isVisible = true;
 
-    // -----------------------------------------------------
     // 04. HELPERS
-    // -----------------------------------------------------
+    const clamp = (value, min, max) =>
+        Math.max(min, Math.min(max, value));
 
-    const clamp = (value, min, max) => {
-        return Math.max(min, Math.min(max, value));
-    };
+    const lerp = (start, end, amount) =>
+        start + (end - start) * amount;
 
-    const lerp = (start, end, amount) => {
-        return start + (end - start) * amount;
-    };
+    const easeInOut = (value) =>
+        value * value * (3 - 2 * value);
 
-    // -----------------------------------------------------
-    // 05. SCROLL PROGRESS
-    // -----------------------------------------------------
-
+    // 05. CALCULATE SCROLL PROGRESS
     function calculateScrollProgress() {
 
         const rect = section.getBoundingClientRect();
 
         const scrollDistance =
-            section.offsetHeight - window.innerHeight;
+            section.offsetHeight - stage.offsetHeight;
 
         if (scrollDistance <= 0) {
             targetProgress = 0;
             return;
         }
 
+        const traveledDistance = -rect.top;
+
         targetProgress = clamp(
-            -rect.top / scrollDistance,
+            traveledDistance / scrollDistance,
             0,
             1
         );
     }
 
-    // -----------------------------------------------------
     // 06. MOUSE PARALLAX
-    // -----------------------------------------------------
-
     function handlePointerMove(event) {
 
         if (
@@ -125,10 +110,7 @@
         requestAnimation();
     }
 
-    // -----------------------------------------------------
-    // 07. APPLY ANIMATION
-    // -----------------------------------------------------
-
+    // 07. APPLY VISUAL TRANSFORM
     function renderHero() {
 
         animationFrame = null;
@@ -170,26 +152,25 @@
             settings.smoothing
         );
 
-        // Zoom based on scroll
-    const easedProgress =
-    currentProgress * currentProgress * (3 - 2 * currentProgress);
+        const progress = easeInOut(currentProgress);
 
-const scale = lerp(
-    settings.startScale,
-    settings.endScale,
-    easedProgress
-);
-        // Horizontal camera movement
+        // Camera zoom
+        const scale = lerp(
+            settings.startScale,
+            settings.endScale,
+            progress
+        );
+
+        // Scroll movement
         const scrollX =
-            (currentProgress - 0.5) *
+            (progress - 0.5) *
             settings.horizontalMovement;
 
-        // Vertical camera movement
         const scrollY =
-            currentProgress *
+            progress *
             -settings.verticalMovement;
 
-        // Mouse parallax
+        // Pointer movement
         const mouseX =
             currentMouseX *
             settings.mouseMovementX;
@@ -213,8 +194,7 @@ const scale = lerp(
             `${(scrollY + mouseY).toFixed(2)}px`
         );
 
-        // Continue while animation has not settled
-        const difference = Math.abs(
+        const progressDifference = Math.abs(
             targetProgress - currentProgress
         );
 
@@ -223,20 +203,20 @@ const scale = lerp(
             Math.abs(targetMouseY - currentMouseY);
 
         if (
-            difference > 0.0005 ||
+            progressDifference > 0.0005 ||
             mouseDifference > 0.001
         ) {
             requestAnimation();
         }
     }
 
-    // -----------------------------------------------------
-    // 08. ANIMATION REQUEST
-    // -----------------------------------------------------
-
+    // 08. REQUEST ANIMATION FRAME
     function requestAnimation() {
 
-        if (animationFrame !== null || !isVisible) {
+        if (
+            animationFrame !== null ||
+            !isVisible
+        ) {
             return;
         }
 
@@ -245,10 +225,7 @@ const scale = lerp(
         );
     }
 
-    // -----------------------------------------------------
     // 09. EVENT HANDLERS
-    // -----------------------------------------------------
-
     function handleScroll() {
         calculateScrollProgress();
         requestAnimation();
@@ -260,13 +237,11 @@ const scale = lerp(
     }
 
     function handleMotionChange() {
+        calculateScrollProgress();
         requestAnimation();
     }
 
-    // -----------------------------------------------------
     // 10. VISIBILITY OPTIMIZATION
-    // -----------------------------------------------------
-
     const observer = new IntersectionObserver(
         (entries) => {
 
@@ -275,13 +250,15 @@ const scale = lerp(
             isVisible = entry.isIntersecting;
 
             if (isVisible) {
+
                 calculateScrollProgress();
                 requestAnimation();
+
             } else if (animationFrame !== null) {
+
                 cancelAnimationFrame(animationFrame);
                 animationFrame = null;
             }
-
         },
         {
             threshold: 0
@@ -290,10 +267,7 @@ const scale = lerp(
 
     observer.observe(section);
 
-    // -----------------------------------------------------
     // 11. EVENT LISTENERS
-    // -----------------------------------------------------
-
     window.addEventListener(
         "scroll",
         handleScroll,
@@ -330,21 +304,25 @@ const scale = lerp(
         prefersReducedMotion.addListener(
             handleMotionChange
         );
-
     }
 
-    // -----------------------------------------------------
     // 12. INITIALIZE
-    // -----------------------------------------------------
-
     calculateScrollProgress();
 
     currentProgress = targetProgress;
 
+    stage.style.setProperty(
+        "--hero-scale",
+        settings.startScale
+    );
+
+    stage.style.setProperty("--hero-x", "0px");
+    stage.style.setProperty("--hero-y", "0px");
+
     requestAnimation();
 
     console.info(
-        "PETRONIAM HERO: Premium scroll animation initialized."
+        "PETRONIAM HERO: Version 3.0 initialized."
     );
 
 })();
