@@ -380,21 +380,47 @@
 <main>
 
 <!-- PETRONIAM | SCROLL CONTROLLED 3D HERO -->
-<section class="pn3d-hero" id="pn3d-hero" aria-label="معرفی سینمایی پترونیام">
+<section class="pn3d-hero" id="pn3d-hero" aria-label="راهکارهای صنعتی پترونیام">
 
     <div class="pn3d-stage">
 
-        <!-- Three.js scene -->
-        <canvas id="pn3d-canvas" class="pn3d-canvas"></canvas>
+        <!-- شش صحنه تصویری -->
+        <div class="pn3d-scenes">
 
-        <!-- Readability overlay -->
-        <div class="pn3d-vignette"></div>
+            <div class="pn3d-scene is-active" data-scene="0">
+                <img src="./images/model1.jpg" alt="نمای مجتمع صنعتی و پتروشیمی">
+            </div>
 
-        <!-- Hero text -->
+            <div class="pn3d-scene" data-scene="1">
+                <img src="./images/model2.jpg" alt="شبکه لوله‌کشی صنعتی">
+            </div>
+
+            <div class="pn3d-scene" data-scene="2">
+                <img src="./images/model3.jpg" alt="شیرآلات و اتصالات صنعتی">
+            </div>
+
+            <div class="pn3d-scene" data-scene="3">
+                <img src="./images/model4.jpg" alt="تجهیزات فرایندی صنعتی">
+            </div>
+
+            <div class="pn3d-scene" data-scene="4">
+                <img src="./images/model5.jpg" alt="سازه‌ها و مخازن صنعتی">
+            </div>
+
+            <div class="pn3d-scene" data-scene="5">
+                <img src="./images/model6.jpg" alt="نمای نهایی تأسیسات صنعتی">
+            </div>
+
+        </div>
+
+        <!-- لایه نور و خوانایی متن -->
+        <div class="pn3d-overlay"></div>
+
+        <!-- متن اصلی -->
         <div class="pn3d-content">
 
             <div class="pn3d-eyebrow">
-                INDUSTRIAL SUPPLY & PROCESS SOLUTIONS
+                PETRONIAM | INDUSTRIAL SUPPLY & PROCESS SOLUTIONS
             </div>
 
             <h1>
@@ -404,7 +430,7 @@
 
             <p>
                 تأمین تجهیزات، مواد اولیه و اقلام تخصصی صنعتی؛
-                همراه مطمئن پروژه‌های فرایندی و صنعتی.
+                همراه مطمئن پروژه‌های نفت، گاز، پتروشیمی و صنایع فرایندی.
             </p>
 
             <a href="#about" class="pn3d-cta">
@@ -414,17 +440,25 @@
 
         </div>
 
+        <!-- شماره صحنه -->
+        <div class="pn3d-progress">
+            <span class="pn3d-current">01</span>
+            <span class="pn3d-progress-line">
+                <span class="pn3d-progress-fill"></span>
+            </span>
+            <span class="pn3d-total">06</span>
+        </div>
+
         <div class="pn3d-scroll-hint">
-            <span></span>
+            <span class="pn3d-mouse"></span>
             برای حرکت در محیط اسکرول کنید
         </div>
 
         <div class="pn3d-caption">
-            PETRONIAM | INDUSTRIAL SOLUTIONS
+            INDUSTRIAL ENGINEERING & SUPPLY
         </div>
 
     </div>
-
 </section>
     <!-- ABOUT SECTION -->
     <section class="section about-section" id="about">
