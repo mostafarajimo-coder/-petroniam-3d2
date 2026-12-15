@@ -3,16 +3,16 @@
    PETRONIAM | PREMIUM SCROLL HERO
    Real industrial photography + scroll camera movement
 ========================================================= */
-
 .pn3d-hero {
     position: relative;
-    height: 220vh;
-    min-height: 1300px;
+    height: 320vh;
+    min-height: 1900px;
     direction: rtl;
     isolation: isolate;
     background: #e9eeeb;
     color: #20352b;
 }
+
 
 .pn3d-stage {
     position: sticky;
@@ -209,8 +209,8 @@
 /* Tablet and mobile */
 @media (max-width: 700px) {
     .pn3d-hero {
-        height: 190vh;
-        min-height: 1150px;
+        height: 250vh;
+        min-height: 1500px;
     }
 
     .pn3d-stage {
@@ -220,21 +220,20 @@
     .pn3d-stage::before {
         background-position: 54% center;
     }
-
-    .pn3d-vignette {
-        background:
-            linear-gradient(
-                0deg,
-                rgba(244,247,244,.97) 0%,
-                rgba(244,247,244,.88) 43%,
-                rgba(244,247,244,.20) 100%
-            ),
-            linear-gradient(
-                90deg,
-                rgba(0,0,0,.04),
-                transparent
-            );
-    }
+.pn3d-vignette {
+    background:
+        linear-gradient(
+            0deg,
+            rgba(244,247,244,.78) 0%,
+            rgba(244,247,244,.55) 43%,
+            rgba(244,247,244,.08) 100%
+        ),
+        linear-gradient(
+            90deg,
+            rgba(0,0,0,.03),
+            transparent
+        );
+}
 
     .pn3d-content {
         top: auto;
