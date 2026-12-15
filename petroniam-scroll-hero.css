@@ -209,8 +209,8 @@
 /* Tablet and mobile */
 @media (max-width: 700px) {
     .pn3d-hero {
-        height: 250vh;
-        min-height: 1500px;
+        height: 170vh;
+        min-height: 950px;
     }
 
     .pn3d-stage {
