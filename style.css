@@ -1710,3 +1710,125 @@ button {
 @media (prefers-reduced-motion: reduce) {
     .hero-3d-canvas { opacity: .55; }
 }
+
+/* =========================================================
+   PETRONIAM | LIGHT CORPORATE THEME
+   Stage 1 - Global colors and header
+========================================================= */
+
+:root {
+    --green-dark: #F4F6F4;
+    --green-deep: #EDF1EE;
+    --green-main: #174735;
+    --green-light: #245B43;
+
+    --gold: #B58B35;
+    --gold-light: #98752E;
+    --cream: #26352E;
+
+    --muted: #68766E;
+    --white: #FFFFFF;
+
+    --border: rgba(23, 71, 53, .14);
+    --surface: rgba(23, 71, 53, .035);
+
+    --shadow: 0 12px 35px rgba(20, 45, 32, .09);
+}
+
+/* Base */
+body {
+    background: #F4F6F4;
+    color: #26352E;
+}
+
+/* Header */
+.site-header {
+    background: rgba(255, 255, 255, .98);
+    border-bottom: 1px solid rgba(23, 71, 53, .13);
+    box-shadow: 0 3px 18px rgba(20, 45, 32, .05);
+}
+
+.nav-item {
+    color: #34443B;
+}
+
+.nav-item:hover,
+.nav-item.active,
+.nav-dropdown.is-open > .nav-item {
+    color: #98752E;
+    background: rgba(181, 139, 53, .09);
+}
+
+.brand-persian {
+    color: #526158;
+}
+
+.brand-english {
+    color: #98752E;
+}
+
+.header-button {
+    color: #FFFFFF;
+    background: #174735;
+    border-color: #174735;
+}
+
+.header-button:hover {
+    color: #FFFFFF;
+    background: #245B43;
+    border-color: #245B43;
+}
+
+/* Dropdown */
+.mega-menu {
+    background: #FFFFFF;
+    border-color: rgba(23, 71, 53, .14);
+}
+
+.mega-category-trigger {
+    color: #98752E;
+}
+
+.mega-submenu a {
+    color: #58675E;
+}
+
+.mega-submenu a:hover {
+    color: #174735;
+}
+
+/* Main content sections */
+.about-section,
+.products-section,
+.contact-section,
+.inquiry-section,
+.site-footer {
+    background: #FFFFFF;
+}
+
+.services-section,
+.industries-section {
+    background: #F4F6F4;
+}
+
+.services-panel {
+    background: #FFFFFF;
+    border-color: rgba(23, 71, 53, .13);
+}
+
+.service-card {
+    border-color: rgba(23, 71, 53, .13);
+}
+
+.product-card {
+    background: #FFFFFF;
+    border-color: rgba(23, 71, 53, .13);
+}
+
+.contact-section {
+    border-top: 1px solid rgba(23, 71, 53, .1);
+}
+
+.site-footer {
+    border-top: 1px solid rgba(23, 71, 53, .13);
+}
