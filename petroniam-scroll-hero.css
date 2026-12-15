@@ -1,116 +1,136 @@
 
 /* =========================================================
-   PETRONIAM | CINEMATIC 3D SCROLL HERO
-   Version 4.0
-   Three.js photo-based 2.5D camera experience
+   PETRONIAM | CINEMATIC INDUSTRIAL SCROLL
+   Six-image 2.5D visual experience
 ========================================================= */
 
-/* 01. MAIN SECTION */
 .pn3d-hero {
     position: relative;
-    height: 200vh;
-    min-height: 1100px;
+    height: 600vh;
+    min-height: 3600px;
     direction: rtl;
     isolation: isolate;
-    background: #172a21;
-    color: #f5f2e9;
+    background: #10251c;
+    color: #fff;
 }
 
-/* 02. STICKY VIEWPORT */
 .pn3d-stage {
     position: sticky;
     top: 0;
+    width: 100%;
     height: 100vh;
     height: 100svh;
     min-height: 560px;
     overflow: hidden;
     isolation: isolate;
-    background-color: #20372c;
-
-    /* Fallback if WebGL or JS is unavailable */
-    background-image: url("./hero.jpg");
-    background-size: cover;
-    background-position: center;
+    background: #172a21;
 }
 
-/* 03. THREE.JS CANVAS */
-.pn3d-canvas {
+/* IMAGE SCENES */
+.pn3d-scenes {
     position: absolute;
-    z-index: 0;
     inset: 0;
-
-    display: block;
-    width: 100%;
-    height: 100%;
-
-    outline: none;
+    perspective: 1200px;
+    overflow: hidden;
 }
 
-/* 04. CINEMATIC OVERLAY */
-.pn3d-vignette {
+.pn3d-scene {
     position: absolute;
-    z-index: 1;
+    inset: 0;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateZ(-100px) scale(1.12);
+    transition:
+        opacity 1s ease,
+        visibility 1s ease,
+        transform 1.8s cubic-bezier(.2,.65,.25,1);
+    will-change: opacity, transform;
+}
+
+.pn3d-scene.is-active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateZ(0) scale(1);
+}
+
+.pn3d-scene img {
+    position: absolute;
+    inset: -5%;
+    width: 110%;
+    height: 110%;
+    object-fit: cover;
+    object-position: center;
+    transform: scale(1.08);
+    transition: transform 5s cubic-bezier(.2,.65,.25,1);
+    will-change: transform;
+}
+
+.pn3d-scene.is-active img {
+    transform: scale(1.20);
+}
+
+/* IMAGE DEPTH MOVEMENT */
+.pn3d-scene.is-before {
+    transform: translateX(-3%) scale(.96);
+}
+
+.pn3d-scene.is-after {
+    transform: translateX(3%) scale(1.04);
+}
+
+/* LIGHT AND READABILITY */
+.pn3d-overlay {
+    position: absolute;
+    z-index: 2;
     inset: 0;
     pointer-events: none;
 
     background:
         linear-gradient(
             90deg,
-            rgba(8, 22, 16, .04) 0%,
-            rgba(8, 22, 16, .14) 38%,
-            rgba(8, 22, 16, .53) 68%,
-            rgba(8, 22, 16, .78) 100%
+            rgba(7, 22, 15, .05) 0%,
+            rgba(7, 22, 15, .18) 35%,
+            rgba(7, 22, 15, .62) 72%,
+            rgba(7, 22, 15, .83) 100%
         ),
         linear-gradient(
             0deg,
-            rgba(8, 22, 16, .40) 0%,
-            transparent 38%,
-            rgba(8, 22, 16, .12) 100%
+            rgba(7, 22, 15, .45),
+            transparent 40%,
+            rgba(7, 22, 15, .12)
         );
 }
 
-/* 05. CONTENT */
+/* MAIN TEXT */
 .pn3d-content {
     position: absolute;
-    z-index: 2;
-
+    z-index: 4;
     top: 50%;
     right: clamp(28px, 8vw, 130px);
     transform: translateY(-50%);
-
     width: min(590px, 46vw);
-
     font-family: "Vazirmatn", Tahoma, sans-serif;
     pointer-events: none;
 }
 
 .pn3d-eyebrow {
-    margin: 0 0 22px;
-
+    margin-bottom: 22px;
     color: #e2bd65;
-
-    font-family: Arial, sans-serif;
-    font-size: 11px;
-    font-weight: 700;
-    line-height: 1.8;
+    font: 700 11px/1.8 Arial, sans-serif;
     letter-spacing: 2px;
-
     direction: ltr;
     text-align: right;
 }
 
 .pn3d-content h1 {
     margin: 0 0 22px;
-
-    color: #f5f2e9;
-
-    font-family: "Vazirmatn", Tahoma, sans-serif;
+    color: #fff;
     font-size: clamp(36px, 4.7vw, 66px);
     font-weight: 800;
     line-height: 1.55;
-    letter-spacing: -1.2px;
-
-    text-shadow: 0 3px 20px rgba(0, 0, 0, .35);
+    letter-spacing: -1px;
+    text-shadow: 0 3px 24px rgba(0,0,0,.4);
 }
 
 .pn3d-content h1 span {
@@ -121,169 +141,154 @@
 .pn3d-content p {
     max-width: 500px;
     margin: 0 0 30px;
-
-    color: rgba(248, 247, 239, .93);
-
-    font-family: "Vazirmatn", Tahoma, sans-serif;
+    color: rgba(255,255,255,.92);
     font-size: clamp(14px, 1.3vw, 18px);
-    font-weight: 400;
     line-height: 2.2;
 }
 
-/* 06. BUTTON */
+/* BUTTON */
 .pn3d-cta {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    gap: 18px;
-
+    gap: 16px;
     padding: 13px 25px;
-
     border: 1px solid #d6ae48;
     border-radius: 3px;
-
-    color: #172b20;
     background: #d6ae48;
-
+    color: #172b20;
     text-decoration: none;
-    font-family: "Vazirmatn", Tahoma, sans-serif;
     font-size: 14px;
     font-weight: 700;
-
     pointer-events: auto;
-
-    transition:
-        background .25s ease,
-        color .25s ease,
-        transform .25s ease,
-        box-shadow .25s ease;
+    transition: .3s ease;
 }
 
 .pn3d-cta:hover {
-    color: #fff;
     background: #174735;
-    transform: translateY(-2px);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, .24);
+    color: #fff;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 28px rgba(0,0,0,.25);
 }
 
-.pn3d-cta span {
-    color: inherit;
-    font-size: 20px;
-}
-
-/* 07. SCROLL HINT */
-.pn3d-scroll-hint {
+/* SCROLL PROGRESS */
+.pn3d-progress {
     position: absolute;
-    z-index: 3;
-
-    bottom: 30px;
-    left: 50%;
-    transform: translateX(-50%);
-
+    z-index: 5;
+    bottom: 36px;
+    right: clamp(28px, 8vw, 130px);
     display: flex;
     align-items: center;
     gap: 12px;
-
     color: #fff;
-    font-family: "Vazirmatn", Tahoma, sans-serif;
-    font-size: 12px;
-    white-space: nowrap;
-
-    text-shadow: 0 2px 8px rgba(0, 0, 0, .7);
+    font: 12px Arial, sans-serif;
+    direction: ltr;
 }
 
-.pn3d-scroll-hint span {
-    position: relative;
+.pn3d-current {
+    color: #e2bd65;
+    font-size: 15px;
+    font-weight: 700;
+}
 
+.pn3d-total {
+    color: rgba(255,255,255,.7);
+}
+
+.pn3d-progress-line {
+    display: block;
+    width: 110px;
+    height: 2px;
+    background: rgba(255,255,255,.35);
+    overflow: hidden;
+}
+
+.pn3d-progress-fill {
+    display: block;
+    width: 16.666%;
+    height: 100%;
+    background: #e2bd65;
+    transition: width .25s ease;
+}
+
+/* SCROLL HINT */
+.pn3d-scroll-hint {
+    position: absolute;
+    z-index: 5;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #fff;
+    font-size: 12px;
+    white-space: nowrap;
+    text-shadow: 0 2px 8px rgba(0,0,0,.8);
+}
+
+.pn3d-mouse {
+    position: relative;
     width: 18px;
     height: 28px;
-
-    border: 1px solid rgba(255, 255, 255, .9);
+    border: 1px solid rgba(255,255,255,.9);
     border-radius: 12px;
 }
 
-.pn3d-scroll-hint span::after {
+.pn3d-mouse::after {
     content: "";
     position: absolute;
-
     top: 5px;
     left: 7px;
-
     width: 2px;
     height: 6px;
-
     border-radius: 2px;
     background: #e2bd65;
-
     animation: pn3d-wheel 1.4s infinite;
 }
 
 @keyframes pn3d-wheel {
-    0% {
-        transform: translateY(0);
-        opacity: 1;
-    }
-
-    100% {
-        transform: translateY(9px);
-        opacity: 0;
-    }
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(9px); opacity: 0; }
 }
 
-/* 08. TECHNICAL CAPTION */
+/* CAPTION */
 .pn3d-caption {
     position: absolute;
-    z-index: 3;
-
-    bottom: 36px;
-    right: clamp(24px, 8vw, 130px);
-
-    color: rgba(255, 255, 255, .86);
+    z-index: 5;
+    bottom: 42px;
+    left: clamp(24px, 8vw, 130px);
+    color: rgba(255,255,255,.8);
     font: 10px Arial, sans-serif;
     letter-spacing: 2px;
     direction: ltr;
-
-    text-shadow: 0 2px 8px rgba(0, 0, 0, .7);
 }
 
-/* 09. TABLET */
-@media (min-width: 701px) and (max-width: 1024px) {
-
+/* TABLET */
+@media (max-width: 1024px) {
     .pn3d-content {
         right: 6vw;
-        width: min(540px, 56vw);
-    }
-
-    .pn3d-content h1 {
-        font-size: clamp(36px, 5vw, 54px);
+        width: 55vw;
     }
 }
 
-/* 10. MOBILE */
+/* MOBILE */
 @media (max-width: 700px) {
-
     .pn3d-hero {
-        height: 170vh;
-        min-height: 900px;
+        height: 600vh;
+        min-height: 3300px;
     }
 
     .pn3d-stage {
         min-height: 560px;
-        background-position: 54% center;
     }
 
-    .pn3d-vignette {
+    .pn3d-overlay {
         background:
             linear-gradient(
                 0deg,
-                rgba(8, 22, 16, .88) 0%,
-                rgba(8, 22, 16, .64) 48%,
-                rgba(8, 22, 16, .16) 100%
-            ),
-            linear-gradient(
-                90deg,
-                rgba(8, 22, 16, .12),
-                rgba(8, 22, 16, .18)
+                rgba(7,22,15,.90) 0%,
+                rgba(7,22,15,.65) 48%,
+                rgba(7,22,15,.16) 100%
             );
     }
 
@@ -291,28 +296,27 @@
         top: auto;
         right: 24px;
         left: 24px;
-        bottom: 15%;
-
+        bottom: 17%;
         width: auto;
         transform: none;
     }
 
     .pn3d-eyebrow {
-        margin-bottom: 14px;
         font-size: 9px;
-        letter-spacing: 1.3px;
+        letter-spacing: 1px;
+        margin-bottom: 14px;
     }
 
     .pn3d-content h1 {
-        margin-bottom: 16px;
         font-size: clamp(31px, 8.5vw, 44px);
         line-height: 1.55;
+        margin-bottom: 14px;
     }
 
     .pn3d-content p {
-        margin-bottom: 22px;
         font-size: 14px;
         line-height: 2;
+        margin-bottom: 22px;
     }
 
     .pn3d-cta {
@@ -320,23 +324,29 @@
         font-size: 13px;
     }
 
-    .pn3d-caption {
-        display: none;
+    .pn3d-progress {
+        right: 24px;
+        bottom: 24px;
     }
 
     .pn3d-scroll-hint {
-        bottom: 20px;
+        display: none;
+    }
+
+    .pn3d-caption {
+        display: none;
     }
 }
 
-/* 11. REDUCED MOTION */
+/* REDUCED MOTION */
 @media (prefers-reduced-motion: reduce) {
-
-    .pn3d-scroll-hint span::after {
-        animation: none;
+    .pn3d-scene,
+    .pn3d-scene img,
+    .pn3d-progress-fill {
+        transition: none;
     }
 
-    .pn3d-cta {
-        transition: none;
+    .pn3d-mouse::after {
+        animation: none;
     }
 }
