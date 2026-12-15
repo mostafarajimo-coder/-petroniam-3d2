@@ -26,16 +26,16 @@
     // -----------------------------------------------------
 
     const settings = {
-        startScale: 1.04,
-        endScale: 1.17,
+        startScale: 1.03,
+        endScale: 1.13,
 
-        horizontalMovement: 36,
-        verticalMovement: 18,
+        horizontalMovement: 18,
+        verticalMovement: 10,
 
-        mouseMovementX: 9,
-        mouseMovementY: 6,
+        mouseMovementX: 5,
+        mouseMovementY: 3,
 
-        smoothing: 0.075
+        smoothing: 0.045
     };
 
     const prefersReducedMotion = window.matchMedia(
@@ -171,12 +171,14 @@
         );
 
         // Zoom based on scroll
-        const scale = lerp(
-            settings.startScale,
-            settings.endScale,
-            currentProgress
-        );
+    const easedProgress =
+    currentProgress * currentProgress * (3 - 2 * currentProgress);
 
+const scale = lerp(
+    settings.startScale,
+    settings.endScale,
+    easedProgress
+);
         // Horizontal camera movement
         const scrollX =
             (currentProgress - 0.5) *
