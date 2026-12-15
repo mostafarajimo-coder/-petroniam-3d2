@@ -283,3 +283,18 @@
         transition: none;
     }
 }
+.pn3d-hero,
+.pn3d-hero * {
+    font-family: "Vazirmatn", Tahoma, sans-serif;
+}
+
+.pn3d-content h1 {
+    font-weight: 800;
+    letter-spacing: -1.2px;
+    line-height: 1.65;
+}
+
+.pn3d-content p {
+    font-weight: 400;
+    line-height: 2.2;
+}
