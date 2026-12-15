@@ -1,69 +1,251 @@
 
 /* =========================================================
-   PETRONIAM | PREMIUM SCROLL HERO
-   Image-based cinematic scroll animation
-   Version: 3.0
-   No Three.js required
+   PETRONIAM | CINEMATIC 3D SCROLL HERO
+   Version: 4.0
+   Three.js photo-based 2.5D camera movement
 ========================================================= */
+
+import * as THREE from
+    "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
 
 (() => {
     "use strict";
 
+    // -----------------------------------------------------
     // 01. ELEMENTS
+    // -----------------------------------------------------
+
     const section = document.querySelector("#pn3d-hero");
     const stage = section?.querySelector(".pn3d-stage");
+    const canvas = document.querySelector("#pn3d-canvas");
 
-    if (!section || !stage) {
-        console.warn("PETRONIAM HERO: Required elements not found.");
+    if (!section || !stage || !canvas) {
+        console.warn("PETRONIAM 3D: Required elements not found.");
         return;
     }
 
-    // 02. ANIMATION SETTINGS
+    // -----------------------------------------------------
+    // 02. SETTINGS
+    // -----------------------------------------------------
+
     const settings = {
-        startScale: 1.04,
-        endScale: 1.19,
+        imagePath: "./hero.jpg",
 
-        horizontalMovement: 14,
-        verticalMovement: 8,
+        cameraStartZ: 24,
+        cameraEndZ: 15.5,
 
-        mouseMovementX: 4,
-        mouseMovementY: 3,
+        cameraStartX: 0,
+        cameraEndX: 0.75,
 
-        smoothing: 0.075
+        cameraStartY: 0,
+        cameraEndY: 0.35,
+
+        cameraRotation: 0.012,
+
+        smoothing: 0.075,
+
+        maxPixelRatio: 1.7
     };
 
-    const prefersReducedMotion = window.matchMedia(
+    const reducedMotion = window.matchMedia(
         "(prefers-reduced-motion: reduce)"
     );
 
-    const isMobile = window.matchMedia(
+    const mobileQuery = window.matchMedia(
         "(max-width: 700px)"
     );
 
+    // -----------------------------------------------------
     // 03. STATE
-    let targetProgress = 0;
-    let currentProgress = 0;
+    // -----------------------------------------------------
 
-    let targetMouseX = 0;
-    let targetMouseY = 0;
-
-    let currentMouseX = 0;
-    let currentMouseY = 0;
+    let renderer;
+    let scene;
+    let camera;
+    let imagePlane;
+    let imageTexture;
 
     let animationFrame = null;
     let isVisible = true;
+    let isReady = false;
 
+    let targetProgress = 0;
+    let currentProgress = 0;
+
+    let targetPointerX = 0;
+    let targetPointerY = 0;
+
+    let currentPointerX = 0;
+    let currentPointerY = 0;
+
+    let viewportWidth = window.innerWidth;
+    let viewportHeight = window.innerHeight;
+
+    // -----------------------------------------------------
     // 04. HELPERS
+    // -----------------------------------------------------
+
     const clamp = (value, min, max) =>
         Math.max(min, Math.min(max, value));
 
     const lerp = (start, end, amount) =>
         start + (end - start) * amount;
 
-    const easeInOut = (value) =>
+    const smoothStep = (value) =>
         value * value * (3 - 2 * value);
 
-    // 05. CALCULATE SCROLL PROGRESS
+    // -----------------------------------------------------
+    // 05. CREATE THREE.JS SCENE
+    // -----------------------------------------------------
+
+    function createScene() {
+
+        scene = new THREE.Scene();
+
+        scene.background = new THREE.Color("#20372c");
+
+        camera = new THREE.PerspectiveCamera(
+            42,
+            viewportWidth / viewportHeight,
+            0.1,
+            200
+        );
+
+        camera.position.set(
+            settings.cameraStartX,
+            settings.cameraStartY,
+            settings.cameraStartZ
+        );
+
+        renderer = new THREE.WebGLRenderer({
+            canvas,
+            antialias: true,
+            alpha: false,
+            powerPreference: "high-performance"
+        });
+
+        renderer.setPixelRatio(
+            Math.min(
+                window.devicePixelRatio || 1,
+                settings.maxPixelRatio
+            )
+        );
+
+        renderer.setSize(
+            viewportWidth,
+            viewportHeight,
+            false
+        );
+
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.0;
+    }
+
+    // -----------------------------------------------------
+    // 06. LOAD INDUSTRIAL PHOTOGRAPH
+    // -----------------------------------------------------
+
+    function loadIndustrialImage() {
+
+        const loader = new THREE.TextureLoader();
+
+        loader.load(
+            settings.imagePath,
+
+            (texture) => {
+
+                imageTexture = texture;
+
+                imageTexture.colorSpace = THREE.SRGBColorSpace;
+                imageTexture.anisotropy =
+                    renderer.capabilities.getMaxAnisotropy();
+
+                createImagePlane();
+
+                isReady = true;
+
+                calculateScrollProgress();
+                updateCamera(true);
+                requestAnimation();
+
+                console.info(
+                    "PETRONIAM 3D: Industrial image loaded."
+                );
+            },
+
+            undefined,
+
+            (error) => {
+
+                console.error(
+                    "PETRONIAM 3D: Could not load hero.jpg.",
+                    error
+                );
+
+                // The CSS background remains visible
+            }
+        );
+    }
+
+    // -----------------------------------------------------
+    // 07. CREATE PHOTO PLANE
+    // -----------------------------------------------------
+
+    function createImagePlane() {
+
+        const imageAspect =
+            imageTexture.image.width /
+            imageTexture.image.height;
+
+        const viewHeight =
+            2 *
+            settings.cameraStartZ *
+            Math.tan(
+                THREE.MathUtils.degToRad(42 / 2)
+            );
+
+        const viewWidth =
+            viewHeight *
+            (viewportWidth / viewportHeight);
+
+        // Oversized plane keeps the image covering
+        // the viewport during camera movement.
+        const planeWidth = Math.max(
+            viewWidth * 1.9,
+            viewHeight * 1.9 * imageAspect
+        );
+
+        const planeHeight = planeWidth / imageAspect;
+
+        const geometry = new THREE.PlaneGeometry(
+            planeWidth,
+            planeHeight,
+            1,
+            1
+        );
+
+        const material = new THREE.MeshBasicMaterial({
+            map: imageTexture,
+            color: 0xffffff,
+            side: THREE.DoubleSide
+        });
+
+        imagePlane = new THREE.Mesh(
+            geometry,
+            material
+        );
+
+        imagePlane.position.set(0, 0, 0);
+
+        scene.add(imagePlane);
+    }
+
+    // -----------------------------------------------------
+    // 08. CALCULATE SCROLL PROGRESS
+    // -----------------------------------------------------
+
     function calculateScrollProgress() {
 
         const rect = section.getBoundingClientRect();
@@ -76,60 +258,131 @@
             return;
         }
 
-        const traveledDistance = -rect.top;
-
         targetProgress = clamp(
-            traveledDistance / scrollDistance,
+            -rect.top / scrollDistance,
             0,
             1
         );
     }
 
-    // 06. MOUSE PARALLAX
+    // -----------------------------------------------------
+    // 09. POINTER MOVEMENT
+    // -----------------------------------------------------
+
     function handlePointerMove(event) {
 
         if (
-            prefersReducedMotion.matches ||
-            isMobile.matches
+            reducedMotion.matches ||
+            mobileQuery.matches
         ) {
             return;
         }
 
-        const x = event.clientX / window.innerWidth;
-        const y = event.clientY / window.innerHeight;
+        targetPointerX =
+            (event.clientX / viewportWidth - 0.5) * 2;
 
-        targetMouseX = (x - 0.5) * -2;
-        targetMouseY = (y - 0.5) * -2;
+        targetPointerY =
+            (event.clientY / viewportHeight - 0.5) * 2;
 
         requestAnimation();
     }
 
     function resetPointer() {
-        targetMouseX = 0;
-        targetMouseY = 0;
+        targetPointerX = 0;
+        targetPointerY = 0;
         requestAnimation();
     }
 
-    // 07. APPLY VISUAL TRANSFORM
-    function renderHero() {
+    // -----------------------------------------------------
+    // 10. CAMERA MOVEMENT
+    // -----------------------------------------------------
+
+    function updateCamera(immediate = false) {
+
+        if (!camera || !isReady) return;
+
+        const progress = smoothStep(currentProgress);
+
+        const cameraZ = lerp(
+            settings.cameraStartZ,
+            settings.cameraEndZ,
+            progress
+        );
+
+        const cameraX = lerp(
+            settings.cameraStartX,
+            settings.cameraEndX,
+            progress
+        );
+
+        const cameraY = lerp(
+            settings.cameraStartY,
+            settings.cameraEndY,
+            progress
+        );
+
+        const pointerX = mobileQuery.matches
+            ? 0
+            : currentPointerX;
+
+        const pointerY = mobileQuery.matches
+            ? 0
+            : currentPointerY;
+
+        const pointerAmount = reducedMotion.matches
+            ? 0
+            : 0.12;
+
+        const nextX =
+            cameraX + pointerX * pointerAmount;
+
+        const nextY =
+            cameraY - pointerY * pointerAmount;
+
+        if (immediate) {
+
+            camera.position.set(
+                nextX,
+                nextY,
+                cameraZ
+            );
+
+        } else {
+
+            camera.position.x = nextX;
+            camera.position.y = nextY;
+            camera.position.z = cameraZ;
+        }
+
+        camera.lookAt(0, 0, 0);
+
+        camera.rotation.z =
+            reducedMotion.matches
+                ? 0
+                : Math.sin(progress * Math.PI) *
+                  settings.cameraRotation;
+    }
+
+    // -----------------------------------------------------
+    // 11. RENDER LOOP
+    // -----------------------------------------------------
+
+    function render() {
 
         animationFrame = null;
 
-        if (!isVisible) return;
+        if (!isVisible || !isReady) return;
 
-        if (prefersReducedMotion.matches) {
+        if (reducedMotion.matches) {
 
             currentProgress = targetProgress;
-            currentMouseX = 0;
-            currentMouseY = 0;
 
-            stage.style.setProperty(
-                "--hero-scale",
-                settings.startScale
-            );
+            currentPointerX = 0;
+            currentPointerY = 0;
 
-            stage.style.setProperty("--hero-x", "0px");
-            stage.style.setProperty("--hero-y", "0px");
+            updateCamera(true);
+
+            renderer.render(scene, camera);
 
             return;
         }
@@ -140,114 +393,107 @@
             settings.smoothing
         );
 
-        currentMouseX = lerp(
-            currentMouseX,
-            targetMouseX,
+        currentPointerX = lerp(
+            currentPointerX,
+            targetPointerX,
             settings.smoothing
         );
 
-        currentMouseY = lerp(
-            currentMouseY,
-            targetMouseY,
+        currentPointerY = lerp(
+            currentPointerY,
+            targetPointerY,
             settings.smoothing
         );
 
-        const progress = easeInOut(currentProgress);
+        updateCamera();
 
-        // Camera zoom
-        const scale = lerp(
-            settings.startScale,
-            settings.endScale,
-            progress
-        );
-
-        // Scroll movement
-        const scrollX =
-            (progress - 0.5) *
-            settings.horizontalMovement;
-
-        const scrollY =
-            progress *
-            -settings.verticalMovement;
-
-        // Pointer movement
-        const mouseX =
-            currentMouseX *
-            settings.mouseMovementX;
-
-        const mouseY =
-            currentMouseY *
-            settings.mouseMovementY;
-
-        stage.style.setProperty(
-            "--hero-scale",
-            scale.toFixed(4)
-        );
-
-        stage.style.setProperty(
-            "--hero-x",
-            `${(scrollX + mouseX).toFixed(2)}px`
-        );
-
-        stage.style.setProperty(
-            "--hero-y",
-            `${(scrollY + mouseY).toFixed(2)}px`
-        );
+        renderer.render(scene, camera);
 
         const progressDifference = Math.abs(
             targetProgress - currentProgress
         );
 
-        const mouseDifference =
-            Math.abs(targetMouseX - currentMouseX) +
-            Math.abs(targetMouseY - currentMouseY);
+        const pointerDifference =
+            Math.abs(targetPointerX - currentPointerX) +
+            Math.abs(targetPointerY - currentPointerY);
 
         if (
             progressDifference > 0.0005 ||
-            mouseDifference > 0.001
+            pointerDifference > 0.001
         ) {
             requestAnimation();
         }
     }
 
-    // 08. REQUEST ANIMATION FRAME
+    // -----------------------------------------------------
+    // 12. REQUEST ANIMATION
+    // -----------------------------------------------------
+
     function requestAnimation() {
 
         if (
             animationFrame !== null ||
-            !isVisible
+            !isVisible ||
+            !isReady
         ) {
             return;
         }
 
-        animationFrame = window.requestAnimationFrame(
-            renderHero
-        );
+        animationFrame = requestAnimationFrame(render);
     }
 
-    // 09. EVENT HANDLERS
-    function handleScroll() {
-        calculateScrollProgress();
-        requestAnimation();
-    }
+    // -----------------------------------------------------
+    // 13. RESIZE
+    // -----------------------------------------------------
 
     function handleResize() {
+
+        viewportWidth = window.innerWidth;
+        viewportHeight = window.innerHeight;
+
+        if (!renderer || !camera) return;
+
+        camera.aspect =
+            viewportWidth / viewportHeight;
+
+        camera.updateProjectionMatrix();
+
+        renderer.setPixelRatio(
+            Math.min(
+                window.devicePixelRatio || 1,
+                settings.maxPixelRatio
+            )
+        );
+
+        renderer.setSize(
+            viewportWidth,
+            viewportHeight,
+            false
+        );
+
+        // Rebuild plane to preserve image coverage
+        if (imagePlane && imageTexture) {
+
+            scene.remove(imagePlane);
+
+            imagePlane.geometry.dispose();
+            imagePlane.material.dispose();
+
+            createImagePlane();
+        }
+
         calculateScrollProgress();
         requestAnimation();
     }
 
-    function handleMotionChange() {
-        calculateScrollProgress();
-        requestAnimation();
-    }
+    // -----------------------------------------------------
+    // 14. VISIBILITY
+    // -----------------------------------------------------
 
-    // 10. VISIBILITY OPTIMIZATION
     const observer = new IntersectionObserver(
         (entries) => {
 
-            const entry = entries[0];
-
-            isVisible = entry.isIntersecting;
+            isVisible = entries[0].isIntersecting;
 
             if (isVisible) {
 
@@ -267,10 +513,16 @@
 
     observer.observe(section);
 
-    // 11. EVENT LISTENERS
+    // -----------------------------------------------------
+    // 15. EVENTS
+    // -----------------------------------------------------
+
     window.addEventListener(
         "scroll",
-        handleScroll,
+        () => {
+            calculateScrollProgress();
+            requestAnimation();
+        },
         { passive: true }
     );
 
@@ -292,37 +544,47 @@
         { passive: true }
     );
 
-    if (prefersReducedMotion.addEventListener) {
+    if (reducedMotion.addEventListener) {
 
-        prefersReducedMotion.addEventListener(
+        reducedMotion.addEventListener(
             "change",
-            handleMotionChange
-        );
-
-    } else {
-
-        prefersReducedMotion.addListener(
-            handleMotionChange
+            () => {
+                calculateScrollProgress();
+                requestAnimation();
+            }
         );
     }
 
-    // 12. INITIALIZE
-    calculateScrollProgress();
+    // -----------------------------------------------------
+    // 16. INITIALIZE
+    // -----------------------------------------------------
 
-    currentProgress = targetProgress;
+    try {
 
-    stage.style.setProperty(
-        "--hero-scale",
-        settings.startScale
-    );
+        createScene();
+        loadIndustrialImage();
 
-    stage.style.setProperty("--hero-x", "0px");
-    stage.style.setProperty("--hero-y", "0px");
+        calculateScrollProgress();
 
-    requestAnimation();
+        window.addEventListener(
+            "load",
+            () => {
+                calculateScrollProgress();
+                requestAnimation();
+            },
+            { once: true }
+        );
 
-    console.info(
-        "PETRONIAM HERO: Version 3.0 initialized."
-    );
+        console.info(
+            "PETRONIAM 3D: Camera system initialized."
+        );
+
+    } catch (error) {
+
+        console.error(
+            "PETRONIAM 3D: Initialization failed.",
+            error
+        );
+    }
 
 })();
