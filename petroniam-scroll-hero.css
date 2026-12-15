@@ -5,8 +5,8 @@
 ========================================================= */
 .pn3d-hero {
     position: relative;
-    height: 320vh;
-    min-height: 1900px;
+    height: 190vh;
+    min-height: 1100px;
     direction: rtl;
     isolation: isolate;
     background: #e9eeeb;
