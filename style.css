@@ -2124,3 +2124,159 @@ img, video, canvas {
         padding: 8px 10px;
     }
 }
+
+/* =========================================================
+   PETRONIAM | HERO CONTENT REFINEMENT
+   Stage 3.1 - Typography, CTA and overlay
+========================================================= */
+
+.pn3d-hero {
+    color: #26352E;
+    background: #E9EFEB;
+}
+
+.pn3d-stage {
+    background: #E9EFEB;
+}
+
+/* Light cinematic overlay */
+.pn3d-vignette {
+    background:
+        linear-gradient(
+            90deg,
+            rgba(245, 248, 245, .96) 0%,
+            rgba(245, 248, 245, .82) 35%,
+            rgba(245, 248, 245, .25) 75%,
+            rgba(245, 248, 245, .05) 100%
+        ) !important;
+    pointer-events: none;
+}
+
+/* Hero text */
+.pn3d-content {
+    position: relative;
+    z-index: 5;
+    max-width: 650px;
+    color: #26352E;
+}
+
+.pn3d-eyebrow {
+    color: #98752E !important;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    line-height: 1.8;
+    margin-bottom: 22px;
+}
+
+.pn3d-content h1 {
+    color: #174735 !important;
+    font-size: clamp(34px, 4.2vw, 62px);
+    font-weight: 800;
+    line-height: 1.65;
+    letter-spacing: -1.5px;
+    margin: 0 0 20px;
+}
+
+.pn3d-content h1 span {
+    color: #98752E !important;
+}
+
+.pn3d-content p {
+    max-width: 550px;
+    color: #526158 !important;
+    font-size: clamp(14px, 1.2vw, 17px);
+    font-weight: 400;
+    line-height: 2.2;
+    margin: 0 0 30px;
+}
+
+/* Main CTA */
+.pn3d-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    min-height: 50px;
+    padding: 12px 25px;
+    border: 1px solid #174735;
+    border-radius: 4px;
+    background: #174735 !important;
+    color: #FFFFFF !important;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all .25s ease;
+}
+
+.pn3d-cta:hover {
+    background: #245B43 !important;
+    border-color: #245B43;
+    transform: translateY(-2px);
+}
+
+.pn3d-cta span {
+    font-size: 18px;
+}
+
+/* Scroll indicator */
+.pn3d-scroll-hint {
+    color: #526158 !important;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.pn3d-scroll-hint span {
+    border-color: #98752E !important;
+}
+
+/* Bottom technical caption */
+.pn3d-caption {
+    color: #526158 !important;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .pn3d-vignette {
+        background: linear-gradient(
+            180deg,
+            rgba(245, 248, 245, .94) 0%,
+            rgba(245, 248, 245, .78) 55%,
+            rgba(245, 248, 245, .2) 100%
+        ) !important;
+    }
+
+    .pn3d-content {
+        width: 90%;
+        max-width: 100%;
+    }
+
+    .pn3d-content h1 {
+        font-size: clamp(30px, 8vw, 43px);
+        line-height: 1.7;
+        letter-spacing: 0;
+    }
+
+    .pn3d-content p {
+        font-size: 13px;
+        line-height: 2;
+    }
+
+    .pn3d-eyebrow {
+        font-size: 9px;
+        letter-spacing: .8px;
+    }
+
+    .pn3d-cta {
+        min-height: 46px;
+        padding: 10px 19px;
+        font-size: 12px;
+    }
+
+    .pn3d-caption {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+}
