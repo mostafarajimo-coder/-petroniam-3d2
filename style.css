@@ -1891,3 +1891,236 @@ img, video, canvas {
 * {
     box-sizing: border-box;
 }
+
+/* =========================================================
+   PETRONIAM | PREMIUM CORPORATE HEADER
+   Header refinement - Stage 2
+========================================================= */
+
+/* Header container */
+.site-header {
+    position: relative;
+    z-index: 1000;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.97) !important;
+    border-bottom: 1px solid #E5EAE6;
+    box-shadow: 0 3px 16px rgba(20, 45, 32, 0.055);
+}
+
+.header-inner {
+    width: min(94%, 1440px);
+    min-height: 88px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px;
+}
+
+/* Company brand */
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    flex-shrink: 0;
+    text-decoration: none;
+}
+
+.brand img {
+    display: block;
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+    max-width: 52px;
+}
+
+.brand-name {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    white-space: nowrap;
+}
+
+.brand-english {
+    color: #174735 !important;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    line-height: 1.4;
+}
+
+.brand-persian {
+    color: #68766E !important;
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+/* Main navigation */
+.main-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    flex: 1;
+}
+
+.nav-item {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 42px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    color: #35483D !important;
+    background: transparent;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color .2s ease, background .2s ease;
+}
+
+.nav-item:hover,
+.nav-item.active {
+    color: #98752E !important;
+    background: #F7F4EB;
+}
+
+.nav-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.nav-icon svg {
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.nav-chevron {
+    width: 13px;
+    height: 13px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.8;
+}
+
+/* Dropdown menus */
+.nav-dropdown {
+    position: relative;
+}
+
+.about-menu,
+.mega-menu {
+    background: #FFFFFF;
+    border: 1px solid #E3E9E4;
+    box-shadow: 0 14px 35px rgba(20, 45, 32, .12);
+    border-radius: 8px;
+}
+
+.about-menu a,
+.mega-submenu a {
+    color: #48594F;
+    transition: color .2s ease, background .2s ease;
+}
+
+.about-menu a:hover,
+.mega-submenu a:hover {
+    color: #174735;
+    background: #F3F6F3;
+}
+
+.mega-category-trigger {
+    color: #174735;
+}
+
+.mega-footer {
+    color: #98752E;
+    border-top: 1px solid #E8ECE8;
+}
+
+/* Inquiry button */
+.header-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    min-height: 42px;
+    padding: 9px 17px;
+    border: 1px solid #174735;
+    border-radius: 5px;
+    background: #174735 !important;
+    color: #FFFFFF !important;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background .2s ease, border-color .2s ease;
+}
+
+.header-button:hover {
+    background: #245B43 !important;
+    border-color: #245B43;
+}
+
+/* Mobile menu button */
+.mobile-menu-toggle {
+    color: #174735;
+}
+
+/* Tablet and smaller desktop */
+@media (max-width: 1150px) {
+    .header-inner {
+        gap: 12px;
+    }
+
+    .main-nav {
+        gap: 1px;
+    }
+
+    .nav-item {
+        padding: 8px 7px;
+        font-size: 11px;
+    }
+
+    .brand-persian {
+        font-size: 9px;
+    }
+
+    .header-button {
+        padding: 9px 12px;
+        font-size: 11px;
+    }
+}
+
+/* Small screens */
+@media (max-width: 850px) {
+    .header-inner {
+        min-height: 74px;
+        width: 92%;
+    }
+
+    .brand img {
+        width: 45px;
+        height: 45px;
+    }
+
+    .brand-english {
+        font-size: 17px;
+    }
+
+    .mobile-menu-toggle {
+        flex-shrink: 0;
+    }
+
+    .header-button {
+        font-size: 10px;
+        padding: 8px 10px;
+    }
+}
