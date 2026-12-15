@@ -31,7 +31,7 @@
     position: absolute;
     z-index: -2;
     inset: -6%;
-    background-image: url("./images/hero.jpg");
+    background-image: url("./hero.jpg");
     background-size: cover;
     background-position: center center;
     background-repeat: no-repeat;
