@@ -1,23 +1,22 @@
 
 /* =========================================================
-   PETRONIAM | PREMIUM SCROLL HERO
-   Real industrial photography
-   Light industrial palette + cinematic scroll movement
-   Version: 3.0
+   PETRONIAM | CINEMATIC 3D SCROLL HERO
+   Version 4.0
+   Three.js photo-based 2.5D camera experience
 ========================================================= */
 
-/* 01. HERO SECTION */
+/* 01. MAIN SECTION */
 .pn3d-hero {
     position: relative;
-    height: 190vh;
-    min-height: 1050px;
+    height: 200vh;
+    min-height: 1100px;
     direction: rtl;
     isolation: isolate;
-    background: #dce3de;
-    color: #20352b;
+    background: #172a21;
+    color: #f5f2e9;
 }
 
-/* 02. STICKY STAGE */
+/* 02. STICKY VIEWPORT */
 .pn3d-stage {
     position: sticky;
     top: 0;
@@ -26,33 +25,25 @@
     min-height: 560px;
     overflow: hidden;
     isolation: isolate;
-    background: #263b31;
-}
+    background-color: #20372c;
 
-/* 03. BACKGROUND PHOTOGRAPH */
-.pn3d-stage::before {
-    content: "";
-    position: absolute;
-    z-index: 0;
-    inset: -7%;
-
+    /* Fallback if WebGL or JS is unavailable */
     background-image: url("./hero.jpg");
     background-size: cover;
-    background-position: center center;
-    background-repeat: no-repeat;
+    background-position: center;
+}
 
-    filter: brightness(.91) contrast(1.06) saturate(.88);
+/* 03. THREE.JS CANVAS */
+.pn3d-canvas {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
 
-    transform:
-        translate3d(
-            var(--hero-x, 0px),
-            var(--hero-y, 0px),
-            0
-        )
-        scale(var(--hero-scale, 1.04));
+    display: block;
+    width: 100%;
+    height: 100%;
 
-    transform-origin: center center;
-    will-change: transform;
+    outline: none;
 }
 
 /* 04. CINEMATIC OVERLAY */
@@ -65,20 +56,20 @@
     background:
         linear-gradient(
             90deg,
-            rgba(9, 25, 19, .04) 0%,
-            rgba(9, 25, 19, .12) 38%,
-            rgba(9, 25, 19, .42) 67%,
-            rgba(9, 25, 19, .72) 100%
+            rgba(8, 22, 16, .04) 0%,
+            rgba(8, 22, 16, .14) 38%,
+            rgba(8, 22, 16, .53) 68%,
+            rgba(8, 22, 16, .78) 100%
         ),
         linear-gradient(
             0deg,
-            rgba(8, 24, 18, .34) 0%,
-            transparent 35%,
-            rgba(8, 24, 18, .08) 100%
+            rgba(8, 22, 16, .40) 0%,
+            transparent 38%,
+            rgba(8, 22, 16, .12) 100%
         );
 }
 
-/* 05. HERO CONTENT */
+/* 05. CONTENT */
 .pn3d-content {
     position: absolute;
     z-index: 2;
@@ -89,11 +80,10 @@
 
     width: min(590px, 46vw);
 
-    pointer-events: none;
     font-family: "Vazirmatn", Tahoma, sans-serif;
+    pointer-events: none;
 }
 
-/* English eyebrow */
 .pn3d-eyebrow {
     margin: 0 0 22px;
 
@@ -109,11 +99,10 @@
     text-align: right;
 }
 
-/* Main heading */
 .pn3d-content h1 {
     margin: 0 0 22px;
 
-    color: #f3f2e9;
+    color: #f5f2e9;
 
     font-family: "Vazirmatn", Tahoma, sans-serif;
     font-size: clamp(36px, 4.7vw, 66px);
@@ -121,19 +110,19 @@
     line-height: 1.55;
     letter-spacing: -1.2px;
 
-    text-shadow: 0 3px 18px rgba(0, 0, 0, .24);
+    text-shadow: 0 3px 20px rgba(0, 0, 0, .35);
 }
 
 .pn3d-content h1 span {
+    display: block;
     color: #e2bd65;
 }
 
-/* Supporting text */
 .pn3d-content p {
     max-width: 500px;
     margin: 0 0 30px;
 
-    color: rgba(247, 247, 239, .91);
+    color: rgba(248, 247, 239, .93);
 
     font-family: "Vazirmatn", Tahoma, sans-serif;
     font-size: clamp(14px, 1.3vw, 18px);
@@ -141,7 +130,7 @@
     line-height: 2.2;
 }
 
-/* 06. CALL TO ACTION */
+/* 06. BUTTON */
 .pn3d-cta {
     display: inline-flex;
     align-items: center;
@@ -153,7 +142,7 @@
     border: 1px solid #d6ae48;
     border-radius: 3px;
 
-    color: #142c21;
+    color: #172b20;
     background: #d6ae48;
 
     text-decoration: none;
@@ -173,10 +162,8 @@
 .pn3d-cta:hover {
     color: #fff;
     background: #174735;
-    border-color: #e2bd65;
-
     transform: translateY(-2px);
-    box-shadow: 0 8px 22px rgba(0, 0, 0, .2);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .24);
 }
 
 .pn3d-cta span {
@@ -184,12 +171,12 @@
     font-size: 20px;
 }
 
-/* 07. SCROLL INDICATOR */
+/* 07. SCROLL HINT */
 .pn3d-scroll-hint {
     position: absolute;
     z-index: 3;
 
-    bottom: 32px;
+    bottom: 30px;
     left: 50%;
     transform: translateX(-50%);
 
@@ -202,7 +189,7 @@
     font-size: 12px;
     white-space: nowrap;
 
-    text-shadow: 0 1px 5px rgba(0, 0, 0, .7);
+    text-shadow: 0 2px 8px rgba(0, 0, 0, .7);
 }
 
 .pn3d-scroll-hint span {
@@ -248,24 +235,31 @@
     position: absolute;
     z-index: 3;
 
-    bottom: 38px;
+    bottom: 36px;
     right: clamp(24px, 8vw, 130px);
 
-    color: rgba(255, 255, 255, .85);
-
+    color: rgba(255, 255, 255, .86);
     font: 10px Arial, sans-serif;
     letter-spacing: 2px;
     direction: ltr;
 
-    text-shadow: 0 1px 5px rgba(0, 0, 0, .65);
+    text-shadow: 0 2px 8px rgba(0, 0, 0, .7);
 }
 
-/* 09. OLD CANVAS DISABLED */
-#pn3d-canvas {
-    display: none !important;
+/* 09. TABLET */
+@media (min-width: 701px) and (max-width: 1024px) {
+
+    .pn3d-content {
+        right: 6vw;
+        width: min(540px, 56vw);
+    }
+
+    .pn3d-content h1 {
+        font-size: clamp(36px, 5vw, 54px);
+    }
 }
 
-/* 10. TABLET AND MOBILE */
+/* 10. MOBILE */
 @media (max-width: 700px) {
 
     .pn3d-hero {
@@ -275,10 +269,6 @@
 
     .pn3d-stage {
         min-height: 560px;
-    }
-
-    .pn3d-stage::before {
-        inset: -4%;
         background-position: 54% center;
     }
 
@@ -286,14 +276,14 @@
         background:
             linear-gradient(
                 0deg,
-                rgba(9, 25, 19, .82) 0%,
-                rgba(9, 25, 19, .58) 45%,
-                rgba(9, 25, 19, .12) 100%
+                rgba(8, 22, 16, .88) 0%,
+                rgba(8, 22, 16, .64) 48%,
+                rgba(8, 22, 16, .16) 100%
             ),
             linear-gradient(
                 90deg,
-                rgba(9, 25, 19, .08),
-                rgba(9, 25, 19, .18)
+                rgba(8, 22, 16, .12),
+                rgba(8, 22, 16, .18)
             );
     }
 
@@ -301,7 +291,7 @@
         top: auto;
         right: 24px;
         left: 24px;
-        bottom: 16%;
+        bottom: 15%;
 
         width: auto;
         transform: none;
